@@ -1,0 +1,63 @@
+# Autorización por defecto: IAM. El rol invitado de Cognito solo puede invocar los campos
+# listados en infrastructure/lib/stack.js; publishRoomEvent queda reservado a la Lambda.
+
+type RoomSnapshot {
+  roomId: ID!
+  version: Int!
+  serverNow: Float!
+  state: AWSJSON!
+  "Datos del dispositivo que consulta: perfiles, voto propio y ofertas si es estratega."
+  mine: AWSJSON!
+  "Código privado recién emitido. Solo se devuelve una vez."
+  secret: String
+}
+
+type Receipt {
+  roundId: ID!
+  playerId: ID!
+  value: String!
+}
+
+"Evento público. Nunca incluye votos, ofertas, códigos ni respuestas sin revelar."
+type RoomEvent {
+  roomId: ID!
+  version: Int!
+  serverNow: Float!
+  state: AWSJSON!
+}
+
+type Query {
+  getRoomState(roomId: ID!): RoomSnapshot!
+}
+
+type Mutation {
+  createRoom: RoomSnapshot!
+  joinRoom(code: String!, name: String!, avatar: String!, consent: Boolean!): RoomSnapshot!
+  watchRoom(code: String!): RoomSnapshot!
+  claimProfile(code: String!, accessCode: String!, consent: Boolean!): RoomSnapshot!
+  recoverHost(code: String!, hostSecret: String!): RoomSnapshot!
+  addProfile(roomId: ID!, name: String!, avatar: String!): RoomSnapshot!
+  resetProfileCode(roomId: ID!, playerId: ID!): RoomSnapshot!
+  updateProfile(roomId: ID!, playerId: ID!, name: String!, avatar: String!): RoomSnapshot!
+  setReady(roomId: ID!, playerId: ID!, ready: Boolean!): RoomSnapshot!
+  removePlayer(roomId: ID!, playerId: ID!): RoomSnapshot!
+  updateConfig(roomId: ID!, config: AWSJSON!): RoomSnapshot!
+  startMatch(roomId: ID!): RoomSnapshot!
+  pause(roomId: ID!): RoomSnapshot!
+  resume(roomId: ID!): RoomSnapshot!
+  advance(roomId: ID!, roundId: ID!, phase: String!): RoomSnapshot!
+  voidRound(roomId: ID!, reason: String!): RoomSnapshot!
+  nextMatch(roomId: ID!): RoomSnapshot!
+  endNight(roomId: ID!): RoomSnapshot!
+  selectQuestion(roomId: ID!, playerId: ID!, roundId: ID!, questionId: ID!): RoomSnapshot!
+  castVote(roomId: ID!, playerId: ID!, roundId: ID!, choice: String!): Receipt!
+  castPrediction(roomId: ID!, playerId: ID!, roundId: ID!, choice: String!): Receipt!
+  submitEstimate(roomId: ID!, playerId: ID!, roundId: ID!, value: Float!): Receipt!
+  tick(roomId: ID!): RoomSnapshot!
+  heartbeat(roomId: ID!): RoomSnapshot!
+  publishRoomEvent(roomId: ID!, version: Int!, serverNow: Float!, state: AWSJSON!): RoomEvent!
+}
+
+type Subscription {
+  onRoomEvent(roomId: ID!): RoomEvent @aws_subscribe(mutations: ["publishRoomEvent"])
+}

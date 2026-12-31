@@ -1,0 +1,9 @@
+{
+  "app": "node infrastructure/bin/app.js",
+  "watch": { "include": ["backend/**", "infrastructure/**"] },
+  "context": {
+    "@aws-cdk/aws-iam:minimizePolicies": true,
+    "@aws-cdk/core:checkSecretUsage": true,
+    "@aws-cdk/core:target-partitions": ["aws"]
+  }
+}

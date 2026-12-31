@@ -1,0 +1,109 @@
+.stage { display: flex; flex-direction: column; gap: 1.1rem; animation: rise 0.35s ease-out; }
+.stage-title { font: 400 clamp(1.05rem, 5.4vw, 1.5rem)/1.55 var(--pixel-font); text-align: center; text-wrap: balance; }
+.stage-title--gold { color: var(--gold); }
+.lead { text-align: center; font-size: 1.1rem; text-wrap: pretty; }
+.big-name { font-size: 1.7rem; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }
+.question { font: 700 clamp(1.45rem, 6.6vw, 2.1rem)/1.22 var(--body-font); text-align: center; text-wrap: balance; }
+.rule { text-align: center; padding: 0.6rem; background: var(--panel-2); font-weight: 700; }
+
+/* ---------- Cuenta regresiva ---------- */
+.countdown { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0.35rem; }
+.countdown__number { font: 400 1.9rem/1 var(--pixel-font); color: var(--green); }
+.countdown__bar { grid-column: 1 / -1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; height: 14px; }
+.countdown__bar i { background: var(--panel-2); }
+.countdown__bar .on { background: var(--green); }
+.countdown--low .countdown__number { color: var(--gold); }
+.countdown--low .countdown__bar .on { background: var(--gold); }
+
+/* ---------- Estratega ---------- */
+.offers { display: grid; gap: 0.9rem; }
+.offer { display: grid; gap: 0.25rem; padding: 0.8rem 1rem; text-align: left; border: 4px solid var(--edge); background: var(--panel); }
+.offer small { color: var(--muted); }
+.offer strong { font-size: 1.15rem; }
+.offer b { display: inline-block; width: 1.4rem; color: var(--gold); }
+.offer[aria-checked='true'] { border-color: var(--gold); background: var(--panel-2); }
+.sticky-action { position: sticky; bottom: 0; z-index: 4; padding: 0.6rem 0 calc(0.4rem + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--bg) 22%); display: flex; flex-direction: column; gap: 0.4rem; text-align: center; }
+
+/* ---------- Votación ---------- */
+.choices { display: grid; gap: 1.1rem; padding: var(--px); }
+.choice {
+  --face: var(--blue);
+  --side: #23659f;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  min-height: clamp(7rem, 20vh, 10rem);
+  padding: 1rem;
+  border: 0;
+  background: var(--face);
+  color: var(--ink);
+  text-align: left;
+  box-shadow: 0 -4px 0 0 var(--face), -4px 0 0 0 var(--face), 4px 0 0 0 var(--face), 0 8px 0 0 var(--side), inset 0 4px 0 0 rgb(255 255 255 / 0.35);
+}
+.choice--B { --face: var(--red); --side: #a3202f; }
+.choice:active:not(:disabled):not(.choice--static) { transform: translateY(4px); }
+.choice__letter { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; background: var(--ink); color: #fff; font: 400 1.6rem/1 var(--pixel-font); }
+.choice--B .choice__letter, .bar--B .choice__letter { border-radius: 50%; }
+.choice__text { font-size: clamp(1.3rem, 5.6vw, 1.75rem); font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }
+.choice__mark { grid-column: 1 / -1; justify-self: stretch; padding: 0.35rem; background: var(--ink); color: #fff; text-align: center; font-weight: 700; }
+.choice[aria-pressed='true'] { outline: 6px solid #fff; outline-offset: 6px; }
+.choices:has([aria-pressed='true']) .choice[aria-pressed='false'] { filter: saturate(0.55) brightness(0.72); }
+.vote-status { text-align: center; padding: 0.7rem; background: var(--panel); font-weight: 700; }
+.vote-status--ok { background: var(--green); color: var(--ink); }
+.ghost-banner { text-align: center; padding: 0.6rem; border: 3px dashed var(--muted); font-weight: 700; }
+
+/* ---------- Revelación ---------- */
+.suspense { font: 400 6rem/1.1 var(--pixel-font); color: var(--gold); animation: pop 0.3s ease-out; }
+.bars { display: grid; gap: 1rem; }
+.bar { --face: var(--blue); background: var(--panel); padding: 0.8rem; }
+.bar--B { --face: var(--red); }
+.bar__head { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.7rem; }
+.bar .choice__letter { width: 2.4rem; height: 2.4rem; font-size: 1.05rem; background: var(--face); color: var(--ink); }
+.bar__text { font-weight: 700; }
+.bar__count { font: 400 1.7rem/1 var(--pixel-font); }
+.bar__track { height: 22px; margin-top: 0.6rem; background: var(--bg); }
+.bar__track i { display: block; height: 100%; background: var(--face); transform: scaleX(var(--fill)); transform-origin: left; animation: grow 0.9s steps(12) backwards; }
+@keyframes grow { from { transform: scaleX(0); } }
+.bar__tag { display: inline-block; margin-top: 0.5rem; padding: 0 0.6rem; background: var(--green); color: var(--ink); font-weight: 700; }
+.bar--minority .bar__tag { background: #fff; }
+.fallen h2 { font-size: 1.15rem; margin-bottom: 0.6rem; text-align: center; }
+.fallen ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+.fallen li { display: flex; align-items: center; gap: 0.5rem; padding-right: 0.8rem; background: var(--panel-2); font-weight: 700; animation: drop 0.5s ease-out backwards; animation-delay: calc(0.4s + min(var(--i), 8) * 0.15s); }
+@keyframes drop { from { opacity: 0; transform: translateY(-26px) rotate(-6deg); } }
+.points-total { font-size: 1.25rem; font-weight: 700; color: var(--green); text-align: center; }
+.points-list li { display: flex; justify-content: space-between; }
+.answer { font-size: 1.1rem; }
+.answer small { display: block; color: var(--muted); }
+.answer strong { font-size: 2.4rem; color: var(--gold); }
+.estimates { display: grid; gap: 0.5rem; width: 100%; }
+.estimates li { display: grid; grid-template-columns: 1fr auto; text-align: left; padding: 0.5rem 0.7rem; background: var(--bg); border-left: 6px solid var(--edge); }
+.estimates li.is-winner { border-color: var(--green); }
+.estimates small { grid-column: 1 / -1; color: var(--muted); }
+.winner-line { display: flex; align-items: center; justify-content: center; gap: 0.7rem; font-size: 1.4rem; font-weight: 700; color: var(--gold); }
+
+/* ---------- Duelo y finales ---------- */
+.versus { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; text-align: center; }
+.versus figcaption { font-weight: 700; margin-top: 0.3rem; overflow-wrap: anywhere; }
+.versus b { position: absolute; left: 50%; top: 2rem; transform: translateX(-50%); font: 400 1.1rem/1 var(--pixel-font); color: var(--red); }
+.game-over { padding-block: 1.8rem; animation: rise 0.4s ease-out; }
+.game-over__title { font: 400 clamp(1.7rem, 9.4vw, 2.7rem)/1.3 var(--pixel-font); color: var(--red); }
+.game-over .btn { align-self: stretch; }
+.trophy { animation: bob 2.4s ease-in-out infinite; }
+.champion { display: grid; justify-items: center; gap: 0.5rem; animation: pop 0.5s ease-out; }
+
+/* ---------- Tablero ---------- */
+.screen--board { font-size: 1.1em; }
+@media (min-width: 60rem) {
+  .board { display: grid; grid-template-columns: 3fr 2fr; gap: 1.5rem; align-items: start; }
+  .screen--board .choices { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 40rem) {
+  .screen:not(.screen--board) .offers { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 22rem) {
+  .room-header__logo { display: none; }
+  .choice { min-height: 6rem; gap: 0.7rem; padding: 0.7rem; }
+  .choice__letter { width: 2.6rem; height: 2.6rem; font-size: 1.2rem; }
+}

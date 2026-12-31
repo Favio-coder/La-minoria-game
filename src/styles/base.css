@@ -1,0 +1,68 @@
+:root {
+  --bg: #141321;
+  --panel: #25233b;
+  --panel-2: #332f52;
+  --edge: #4a4570;
+  --blue: #51a7ff;
+  --red: #ff5364;
+  --gold: #ffd447;
+  --green: #55df91;
+  --text: #ffffff;
+  --muted: #c9c6e2;
+  --ink: #141321;
+  --px: 4px;
+  --pixel-font: 'Press Start 2P', monospace;
+  --body-font: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 112.5%; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1rem/1.45 var(--body-font);
+}
+h1, h2, h3, a, p { font-variant-ligatures: none !important; }
+h1, h2, h3, p, ul, ol, figure, fieldset { margin: 0; padding: 0; border: 0; }
+ul, ol { list-style: none; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+button:disabled { cursor: not-allowed; }
+a { color: var(--blue); }
+:focus-visible { outline: 4px solid var(--gold); outline-offset: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.screen {
+  position: relative;
+  width: min(100%, 34rem);
+  margin-inline: auto;
+  padding: 1rem max(1rem, env(safe-area-inset-right)) calc(1.5rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+.screen--board { width: min(100%, 78rem); }
+.stack { display: flex; flex-direction: column; gap: 1rem; }
+.center { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.8rem; }
+
+/* ---------- Fondo ---------- */
+.backdrop, .confetti-layer { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+.backdrop { z-index: -1; background: radial-gradient(120% 60% at 50% 0, #221f3d, var(--bg) 70%); }
+.confetti-layer { z-index: 5; }
+.star { position: absolute; width: var(--size); height: var(--size); background: #fff; opacity: 0.55; animation: twinkle 6s ease-in-out infinite; }
+.confetti { position: absolute; top: -20px; width: 10px; height: 10px; animation: fall 6s linear infinite; }
+.confetti--dim { opacity: 0.3; width: 6px; height: 6px; }
+@keyframes twinkle { 50% { opacity: 0.2; } }
+@keyframes fall { to { transform: translate(24px, calc(100vh + 40px)) rotate(360deg); } }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes pop { from { opacity: 0; transform: scale(0.6); } }
+@keyframes bob { 50% { transform: translateY(-8px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .confetti-layer { display: none; }
+  .backdrop .confetti { top: auto; bottom: 4%; }
+}
